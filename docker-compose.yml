@@ -1,0 +1,17 @@
+services:
+  mediatidy:
+    image: mediatidy:patched
+    container_name: mediatidy
+    restart: always
+    network_mode: "bridge"
+    ports:
+      - "2019:2019"      # Web 管理后台端口
+      - "8091:8091"      # Emby 302 播放端口
+    volumes:
+      - ./data:/app/data
+      - /vol1/1000/CloudNAS:/CloudNAS:rshared
+      - /vol1/1000/strm:/strm
+    environment:
+      - TZ=Asia/Shanghai
+      - LOG_LEVEL=info
+      - LICENSE_CODE=    # 可以留空
